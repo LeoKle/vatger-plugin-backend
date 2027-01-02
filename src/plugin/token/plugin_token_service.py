@@ -1,4 +1,4 @@
-import datetime
+import datetime as dt
 import uuid
 from typing import Literal
 
@@ -85,7 +85,7 @@ class PluginTokenService(PluginTokenServiceInterface):
 
         token.user = uuid.UUID(user_id)
         token.label = label
-        token.last_used = datetime.datetime.now(datetime.UTC)
+        token.last_used = dt.datetime.now(dt.UTC)
 
         return self.repo.update(token)
 
@@ -131,6 +131,6 @@ class PluginTokenService(PluginTokenServiceInterface):
     def get_active_token_from_bearer(self, bearer_token: str) -> PluginToken:
         token = self._get_token_by_bearer_or_raise(bearer_token)
 
-        token.last_used = datetime.datetime.now(datetime.UTC)
+        token.last_used = dt.datetime.now(dt.UTC)
 
         return self.repo.update(token)
